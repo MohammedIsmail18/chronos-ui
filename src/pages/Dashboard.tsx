@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import api from '../api/api';
-import { LogOut, Plus, CheckCircle, Circle, Clock } from 'lucide-react';
+import { LogOut, Plus, Circle, Clock } from 'lucide-react';
 
 interface Task {
   taskId: string;
@@ -29,8 +29,6 @@ const Dashboard: React.FC = () => {
   const [startTime, setStartTime] = useState('09:00');
   const [endTime, setEndTime] = useState('10:00');
   
-  const [loading, setLoading] = useState(true);
-
   const today = new Date().toISOString().split('T')[0];
 
   useEffect(() => {
@@ -47,8 +45,6 @@ const Dashboard: React.FC = () => {
       setTimeBlocks(blocksRes.data);
     } catch (err) {
       console.error('Failed to fetch dashboard data', err);
-    } finally {
-      setLoading(false);
     }
   };
 
